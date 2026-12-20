@@ -1,0 +1,3 @@
+.kq-jq-hidden { display: none !important; }
+.kq-jq-marked { outline: 1px dashed #d97706 !important; outline-offset: -2px !important; background-color: #fffbeb !important; }
+.kq-jq-marked::before { content: '净化助手 · ' attr(data-kq-jq-reason); display: block; padding: 4px 8px; color: #92400e; font: 12px/1.5 sans-serif; }

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "KimiQuant 聚宽净化助手",
+  "version": "1.1.0",
+  "description": "强力屏蔽聚宽社区积分、签到、互助、点赞等关键词，支持标记和自定义关键词。",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "聚宽净化助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.joinquant.com/view/community*",
+        "https://joinquant.com/view/community*",
+        "https://www.joinquant.com/community*",
+        "https://joinquant.com/community*"
+      ],
+      "js": [
+        "rules.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
