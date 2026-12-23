@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "KimiQuant 聚宽净化助手",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "强力屏蔽聚宽社区积分、签到、互助、点赞等关键词，支持标记和自定义关键词。",
   "permissions": [
     "storage"

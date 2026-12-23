@@ -10,7 +10,9 @@
   const normalize = s => String(s || '').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
   const compact = s => normalize(s).toLowerCase().replace(/[\s，。！？、：；,.!?:;·～~_\-]+/g, '');
   function classify(title, snippet, settings = DEFAULT) {
-    const t = compact(title), b = settings.snippets ? compact(snippet) : '';
+    const t = compact(title), fullSnippet = compact(snippet);
+    if (t.includes('kimi量化') || fullSnippet.includes('kimi量化')) return null;
+    const b = settings.snippets ? fullSnippet : '';
     const custom = String(settings.custom || '').split(/[\n,，;；]+/).map(s => normalize(s)).filter(Boolean);
     const builtIn = KEYWORDS.find(k => t.includes(compact(k)) || b.includes(compact(k)));
     const extra = custom.find(k => compact(k) && (t.includes(compact(k)) || b.includes(compact(k))));
